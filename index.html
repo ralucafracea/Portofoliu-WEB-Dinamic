@@ -48,10 +48,23 @@
                 </div>
             </aside>
 
-            <section class="portfolio-section">
+           <section class="portfolio-section">
                 <h3>GITHUB PROJECTS</h3>
-                <div id="projects-container" class="projects-grid">
-                    </div>
+                
+                <div class="portfolio-controls">
+                    <div id="language-filters" class="filter-buttons"></div>
+                    
+                    <input type="text" id="search-input" placeholder="Or type to search by name...">
+                </div>
+
+                <div id="loading-spinner" class="spinner">Loading projects...</div>
+
+                <div id="error-message" class="error-msg hidden">Oops! We couldn't load the projects at the moment. Showing offline backup.</div>
+
+                <div id="projects-container" class="projects-grid"></div>
+                <div class="load-more-container">
+                    <button id="load-more-btn" class="hidden">Load More</button>
+                </div>
             </section>
 
         </main>
