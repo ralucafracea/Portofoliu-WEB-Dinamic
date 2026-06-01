@@ -1,0 +1,201 @@
+/* Setări de bază */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+    line-height: 1.6;
+}
+
+.cv-container {
+    width: 100%;
+}
+
+/* --- 1. HEADER (Configurat implicit pentru MOBILE) --- */
+.profile-header {
+    background-color: #F8C8B9; 
+    border-bottom: 4px solid #000000; /* Linia orizontală */
+    padding: 3rem 5%; /* Spațiere adaptabilă */
+}
+
+.profile-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    /* PE MOBIL: Elemente așezate pe verticală (Poza sus, restul jos) */
+    flex-direction: column; 
+    align-items: flex-start; /* Aliniat la stânga ca în schiță */
+    gap: 1.5rem;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 0%; /* Pătrat perfect */
+    object-fit: cover;
+    border: 3px solid #000;
+}
+
+/* Numele și descrierea se vor stivui natural pe verticală în interior */
+.profile-info h1 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.profile-info h2 {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.profile-info p {
+    max-width: 800px;
+    font-size: 1rem;
+}
+
+/* --- 2. MAIN CONTENT (Configurat implicit pentru MOBILE) --- */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 3rem 5%;
+    gap: 3rem;
+}
+
+/* Linia neagră pe marginea din stânga pentru telefon */
+.resume-sidebar, .portfolio-section {
+    border-left: 4px solid #000000;
+    padding-left: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.resume-item {
+    margin-bottom: 2rem;
+}
+
+.resume-item h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.resume-item p {
+    font-size: 1rem;
+    color: #444;
+}
+
+/* --- 3. PORTOFOLIU CARDURI --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    border: 2px solid #000000;
+    padding: 1.5rem;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0px #000000;
+}
+
+.project-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.project-stats {
+    margin: 1.2rem 0;
+    font-size: 0.85rem;
+    color: #333;
+    display: flex;
+    gap: 1.2rem;
+    font-weight: 600;
+}
+
+.btn-github {
+    display: inline-block;
+    text-align: center;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-github:hover {
+    background: #444444;
+}
+
+/* --- 4. MEDIA QUERIES (Ajustări pentru Desktop & Tabletă de la 900px în sus) --- */
+@media (min-width: 900px) {
+    /* Înapoi la formatul pe orizontală pentru ecrane mari */
+    .profile-container {
+        flex-direction: row; 
+        gap: 3rem;
+    }
+
+    .profile-pic {
+        width: 180px;
+        height: 180px;
+    }
+
+    .profile-info h1 {
+        font-size: 3rem;
+    }
+
+    /* Structura pe două coloane */
+    .main-content {
+        display: grid;
+        grid-template-columns: 350px 1fr; 
+        gap: 0;
+    }
+
+    .resume-sidebar {
+        border-left: none; /* Scoatem linia din stânga pe desktop */
+        padding-left: 0;
+        padding-right: 4rem; 
+    }
+
+    .portfolio-section {
+        /* Linia devine despărțitoare între coloana stângă și cea dreaptă */
+        border-left: 4px solid #000000;
+        padding-left: 4rem;
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 0.9rem;
+}
